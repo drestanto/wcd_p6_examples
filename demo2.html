@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Demo 2 — Relative Units + Flexbox</title>
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+
+  <div class="resize-hint" id="size-indicator">? × ?</div>
+
+  <nav>
+    <strong>P6 Demo</strong>
+    <a href="demo1.html">Demo 1: Viewport Units</a>
+    <a href="demo2.html" class="active">Demo 2: Relative Units + Flexbox</a>
+  </nav>
+
+  <div class="page-header">
+    <h1>Demo 2 — Relative Units &amp; Flexbox</h1>
+    <p class="desc">rem, em, ch — relatif terhadap font. Flexbox — layout adaptif tanpa float.</p>
+  </div>
+
+  <!-- ====================================================== -->
+  <!-- REM                                                      -->
+  <!-- ====================================================== -->
+  <div class="demo-section">
+    <p class="section-title">Root EM</p>
+    <h2 style="color:#F2C94C; font-size:22px; margin-bottom:10px;">rem — Relatif ke font-size &lt;html&gt;</h2>
+    <p class="desc">
+      html { font-size: 16px } → 1rem = 16px selalu, tidak peduli nesting.<br/>
+      Konsisten, mudah diprediksi, direkomendasikan untuk font-size.
+    </p>
+
+    <div class="rem-demo">
+      <span class="code-label">font-size: 1rem &nbsp;= 16px</span>
+      <p class="text-1rem" style="margin-bottom:10px;">Teks 1rem — ukuran default body (16px)</p>
+
+      <span class="code-label">font-size: 1.25rem = 20px</span>
+      <p class="text-125rem" style="margin-bottom:10px;">Teks 1.25rem — sedikit lebih besar</p>
+
+      <span class="code-label">font-size: 1.5rem = 24px</span>
+      <p class="text-15rem" style="margin-bottom:10px;">Teks 1.5rem — sub-heading</p>
+
+      <span class="code-label">font-size: 2rem &nbsp;= 32px</span>
+      <p class="text-2rem" style="margin-bottom:10px;">Teks 2rem — heading</p>
+
+      <span class="code-label">font-size: 3rem &nbsp;= 48px</span>
+      <p class="text-3rem">Teks 3rem — display</p>
+    </div>
+  </div>
+
+  <!-- ====================================================== -->
+  <!-- EM                                                       -->
+  <!-- ====================================================== -->
+  <div class="demo-section">
+    <p class="section-title">EM</p>
+    <h2 style="color:#F2C94C; font-size:22px; margin-bottom:10px;">em — Relatif ke font-size Parent</h2>
+    <p class="desc">
+      em ikut font-size elemen parentnya — bukan root. Kalau bertumpuk, bisa menghasilkan ukuran tak terduga.
+    </p>
+
+    <span class="code-label">Parent: font-size 20px</span>
+    <div class="em-parent">
+      <p style="font-family:monospace; font-size:12px; color:#5A6182; margin-bottom:6px;">
+        .em-parent { font-size: 20px }
+      </p>
+      Ini teks parent — 20px
+
+      <div class="em-child">
+        <p style="font-family:monospace; font-size:11px; color:#8899CC; margin-bottom:4px;">
+          .em-child { font-size: 1.5em } → 1.5 × 20px = 30px
+        </p>
+        Ini teks child — 30px
+
+        <div class="em-grandchild">
+          <p style="font-family:monospace; font-size:10px; color:#5A6182; margin-bottom:4px;">
+            .em-grandchild { font-size: 1.5em } → 1.5 × 30px = 45px ⚠️
+          </p>
+          Ini grandchild — 45px (bertumpuk!)
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:13px; color:#5A6182; font-style:italic; margin-top:10px;">
+      ↑ Lihat bagaimana 1.5em bertumpuk menjadi 45px — inilah kenapa rem lebih aman untuk font-size global.
+      Em tetap berguna untuk padding/margin dalam komponen yang harus ikut skala teksnya.
+    </p>
+  </div>
+
+  <!-- ====================================================== -->
+  <!-- CH                                                       -->
+  <!-- ====================================================== -->
+  <div class="demo-section">
+    <p class="section-title">Character Width</p>
+    <h2 style="color:#00B4D8; font-size:22px; margin-bottom:10px;">ch — Lebar Karakter "0"</h2>
+    <p class="desc">
+      1ch = lebar karakter "0" di font yang aktif. Berguna untuk max-width artikel agar nyaman dibaca (45–75ch per baris).
+    </p>
+
+    <span class="code-label">max-width: 25ch — terlalu sempit ❌</span>
+    <div class="ch-narrow">
+      Teks ini max-width 25ch. Terlalu sempit, baris terlalu pendek, mata capek loncat-loncat antar baris. Kurang nyaman dibaca untuk artikel panjang.
+    </div>
+
+    <span class="code-label">max-width: 65ch — ideal ✓</span>
+    <div class="ch-ideal">
+      Teks ini max-width 65ch. Ini adalah lebar ideal untuk membaca artikel menurut penelitian tipografi — sekitar 45 sampai 75 karakter per baris. Mata bisa mengikuti teks dengan nyaman tanpa merasa terlalu lelah. Resize jendela dan perhatikan kolom ini tidak melebar melewati 65 karakter.
+    </div>
+
+    <span class="code-label">max-width: 120ch — terlalu lebar ❌</span>
+    <div class="ch-wide">
+      Teks ini max-width 120ch. Terlalu lebar — saat layar besar, mata harus bergerak terlalu jauh dari kiri ke kanan lalu kembali lagi. Ini melelahkan untuk dibaca dalam waktu lama. Website berita dan blog hampir selalu membatasi lebar kolom teks mereka.
+    </div>
+
+    <p class="section-title" style="margin-top:28px;">Input field dengan ch</p>
+    <p class="desc">ch cocok untuk input yang panjangnya sudah diketahui.</p>
+
+    <div class="input-ch-demo">
+      <div>
+        <label>Kode Pos &nbsp;<span style="color:#5A6182;">width: 8ch</span></label>
+        <input class="input-8ch" type="text" placeholder="12345" maxlength="5" />
+      </div>
+      <div>
+        <label>Nomor HP &nbsp;<span style="color:#5A6182;">width: 20ch</span></label>
+        <input class="input-20ch" type="text" placeholder="+62 812-3456-7890" />
+      </div>
+      <div>
+        <label>Nama Lengkap &nbsp;<span style="color:#5A6182;">width: 40ch</span></label>
+        <input class="input-40ch" type="text" placeholder="Masukkan nama lengkap Anda di sini" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================== -->
+  <!-- FLEXBOX                                                  -->
+  <!-- ====================================================== -->
+  <div class="demo-section">
+    <p class="section-title">Flexbox</p>
+    <h2 style="color:#9B59B6; font-size:22px; margin-bottom:10px;">Flexbox — Layout Adaptif</h2>
+    <p class="desc">display: flex mengubah cara anak-elemen tersusun. Resize jendela untuk lihat efeknya.</p>
+
+    <!-- flex-direction -->
+    <h3 style="color:#CADCFC; font-size:15px; margin:20px 0 10px; font-family:monospace;">flex-direction</h3>
+
+    <span class="code-label">flex-direction: row (default)</span>
+    <div class="flex-row">
+      <div class="flex-item">Item A</div>
+      <div class="flex-item">Item B</div>
+      <div class="flex-item">Item C</div>
+    </div>
+
+    <span class="code-label">flex-direction: column</span>
+    <div class="flex-col">
+      <div class="flex-item">Item A</div>
+      <div class="flex-item">Item B</div>
+      <div class="flex-item">Item C</div>
+    </div>
+
+    <!-- justify-content -->
+    <h3 style="color:#CADCFC; font-size:15px; margin:24px 0 10px; font-family:monospace;">justify-content — distribusi di sumbu utama</h3>
+
+    <span class="code-label">justify-content: flex-start</span>
+    <div class="flex-start">
+      <div class="flex-item">A</div><div class="flex-item">B</div><div class="flex-item">C</div>
+    </div>
+
+    <span class="code-label">justify-content: center</span>
+    <div class="flex-center">
+      <div class="flex-item">A</div><div class="flex-item">B</div><div class="flex-item">C</div>
+    </div>
+
+    <span class="code-label">justify-content: flex-end</span>
+    <div class="flex-end">
+      <div class="flex-item">A</div><div class="flex-item">B</div><div class="flex-item">C</div>
+    </div>
+
+    <span class="code-label">justify-content: space-between</span>
+    <div class="flex-between">
+      <div class="flex-item">A</div><div class="flex-item">B</div><div class="flex-item">C</div>
+    </div>
+
+    <span class="code-label">justify-content: space-around</span>
+    <div class="flex-around">
+      <div class="flex-item">A</div><div class="flex-item">B</div><div class="flex-item">C</div>
+    </div>
+
+    <!-- align-items -->
+    <h3 style="color:#CADCFC; font-size:15px; margin:24px 0 10px; font-family:monospace;">align-items — perataan di sumbu silang (butuh height di parent)</h3>
+
+    <span class="code-label">align-items: flex-start</span>
+    <div class="align-demo align-start">
+      <div class="flex-item">A</div>
+      <div class="flex-item" style="font-size:22px; padding:16px 18px;">B besar</div>
+      <div class="flex-item">C</div>
+    </div>
+
+    <span class="code-label">align-items: center</span>
+    <div class="align-demo align-center">
+      <div class="flex-item">A</div>
+      <div class="flex-item" style="font-size:22px; padding:16px 18px;">B besar</div>
+      <div class="flex-item">C</div>
+    </div>
+
+    <span class="code-label">align-items: flex-end</span>
+    <div class="align-demo align-end">
+      <div class="flex-item">A</div>
+      <div class="flex-item" style="font-size:22px; padding:16px 18px;">B besar</div>
+      <div class="flex-item">C</div>
+    </div>
+
+    <span class="code-label">align-items: stretch (default)</span>
+    <div class="align-demo align-stretch">
+      <div class="flex-item">A</div>
+      <div class="flex-item">B</div>
+      <div class="flex-item">C</div>
+    </div>
+
+    <!-- flex-wrap -->
+    <h3 style="color:#CADCFC; font-size:15px; margin:24px 0 10px; font-family:monospace;">flex-wrap — resize jendela untuk lihat bedanya!</h3>
+
+    <span class="code-label">flex-wrap: nowrap — item melebar keluar (scroll)</span>
+    <div class="flex-nowrap">
+      <div class="flex-item-wide">Item Satu</div>
+      <div class="flex-item-wide">Item Dua</div>
+      <div class="flex-item-wide">Item Tiga</div>
+      <div class="flex-item-wide">Item Empat</div>
+      <div class="flex-item-wide">Item Lima</div>
+    </div>
+
+    <span class="code-label">flex-wrap: wrap — item turun otomatis jika tidak muat ✓</span>
+    <div class="flex-wrap-demo">
+      <div class="flex-item-wide">Item Satu</div>
+      <div class="flex-item-wide">Item Dua</div>
+      <div class="flex-item-wide">Item Tiga</div>
+      <div class="flex-item-wide">Item Empat</div>
+      <div class="flex-item-wide">Item Lima</div>
+    </div>
+
+    <!-- flex grow/shrink/basis -->
+    <h3 style="color:#CADCFC; font-size:15px; margin:24px 0 10px; font-family:monospace;">flex: grow shrink basis — proporsional</h3>
+
+    <span class="code-label">flex: 0 0 80px &nbsp;| flex: 1 &nbsp;| flex: 2 &nbsp;| flex: 3</span>
+    <div class="flex-grow-demo">
+      <div class="grow-0">flex: 0<br/>(80px tetap)</div>
+      <div class="grow-1">flex: 1<br/>(sisa ÷ 6)</div>
+      <div class="grow-2">flex: 2<br/>(sisa ÷ 6 × 2)</div>
+      <div class="grow-3">flex: 3<br/>(sisa ÷ 6 × 3)</div>
+    </div>
+    <p style="font-size:13px; color:#5A6182; font-style:italic; margin-top:6px;">
+      ↑ Resize jendela. grow-1 : grow-2 : grow-3 selalu 1:2:3 dari sisa ruang yang ada.
+    </p>
+
+    <!-- card grid -->
+    <h3 style="color:#CADCFC; font-size:15px; margin:24px 0 10px; font-family:monospace;">Contoh nyata — Card Grid responsif</h3>
+    <span class="code-label">flex: 1 1 220px — auto-wrap saat tidak muat</span>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>HTML</h3>
+        <p>Struktur dan konten halaman. Setiap elemen punya peran semantik masing-masing.</p>
+      </div>
+      <div class="card">
+        <h3>CSS</h3>
+        <p>Tampilan dan layout. Dari warna sampai responsiveness, semuanya diatur di sini.</p>
+      </div>
+      <div class="card">
+        <h3>JavaScript</h3>
+        <p>Interaktivitas dan logika. Membuat halaman bisa merespons aksi pengguna.</p>
+      </div>
+      <div class="card">
+        <h3>Flexbox</h3>
+        <p>Layout satu dimensi. Card ini otomatis wrap ke baris baru saat layar menyempit.</p>
+      </div>
+    </div>
+    <p style="font-size:13px; color:#5A6182; font-style:italic; margin-top:10px;">
+      ↑ Resize jendela perlahan — card otomatis turun ke baris baru saat tidak muat (flex-wrap: wrap).
+    </p>
+  </div>
+
+  <script>
+    const ind = document.getElementById('size-indicator');
+    function updateSize() {
+      ind.textContent = window.innerWidth + ' × ' + window.innerHeight + ' px';
+    }
+    updateSize();
+    window.addEventListener('resize', updateSize);
+  </script>
+
+</body>
+</html>

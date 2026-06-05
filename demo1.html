@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Demo 1 — Viewport Units</title>
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+
+  <!-- live resize indicator -->
+  <div class="resize-hint" id="size-indicator">? × ?</div>
+
+  <nav>
+    <strong>P6 Demo</strong>
+    <a href="demo1.html" class="active">Demo 1: Viewport Units</a>
+    <a href="demo2.html">Demo 2: Relative Units + Flexbox</a>
+  </nav>
+
+  <div class="page-header">
+    <h1>Demo 1 — Viewport Units</h1>
+    <p class="desc">Resize jendela browser dan perhatikan bagaimana setiap elemen berubah ukurannya secara real-time.</p>
+  </div>
+
+  <!-- ====================================================== -->
+  <!-- VW — Viewport Width                                      -->
+  <!-- ====================================================== -->
+  <div class="demo-section">
+    <p class="section-title">Viewport Width</p>
+    <h2 style="color:#F2C94C; font-size:22px; margin-bottom:10px;">vw — Viewport Width</h2>
+    <p class="desc">1vw = 1% dari <strong>lebar</strong> jendela browser. Coba persempit jendela → kotak ikut mengecil.</p>
+
+    <span class="code-label">width: 30vw</span>
+    <div class="box-vw" style="width: 30vw;">
+      Kotak ini lebarnya 30vw.<br/>
+      Selalu 30% dari lebar jendela.
+    </div>
+
+    <span class="code-label">width: 60vw</span>
+    <div class="box-vw" style="width: 60vw;">
+      Kotak ini lebarnya 60vw.<br/>
+      Selalu 60% dari lebar jendela.
+    </div>
+
+    <span class="code-label">width: 100vw</span>
+    <div class="box-vw-full">
+      Kotak ini lebarnya 100vw — penuh lebar layar.<br/>
+      Biasa dipakai untuk navbar atau banner full-width.
+    </div>
+
+    <span class="code-label">font-size: 5vw</span>
+    <p style="font-size: 5vw; color: #F2C94C; background: #1A1F3A; padding: 16px; border-left: 6px solid #F2C94C; border-radius: 4px;">
+      Teks ini font-size: 5vw — ikut mengecil saat layar sempit!
+    </p>
+  </div>
+
+  <!-- ====================================================== -->
+  <!-- VH — Viewport Height                                     -->
+  <!-- ====================================================== -->
+  <div class="demo-section">
+    <p class="section-title">Viewport Height</p>
+    <h2 style="color:#C44545; font-size:22px; margin-bottom:10px;">vh — Viewport Height</h2>
+    <p class="desc">1vh = 1% dari <strong>tinggi</strong> jendela browser. Scroll ke bawah, perhatikan kotak 50vh vs 100vh.</p>
+
+    <span class="code-label">height: 50vh</span>
+    <div class="box-vh-50">
+      <div>
+        <strong style="color:#F2C94C;">height: 50vh</strong><br/>
+        <span style="font-size:13px; color:#8899CC;">Kotak ini selalu setengah tinggi layar.<br/>Coba ubah tinggi jendela browser.</span>
+      </div>
+      <div style="font-family:'Courier New',monospace; font-size:12px; color:#5A6182;">
+        ↑ atas elemen &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; bawah elemen ↓
+      </div>
+    </div>
+
+    <span class="code-label">height: 100vh — hero section</span>
+    <div class="box-vh-100">
+      <p style="font-family:'Courier New',monospace; font-size:12px; color:#5A6182; margin-bottom:16px;">height: 100vh</p>
+      <h2 style="font-size: 4vw; color: #FFFFFF; margin-bottom: 12px;">Hero Section</h2>
+      <p style="font-size: 1.2rem; color: #CADCFC; max-width: 60ch; text-align: center;">
+        Kotak ini setinggi penuh layar — umum dipakai untuk halaman pertama (hero/landing section).
+        Scroll ke bawah untuk lihat konten selanjutnya.
+      </p>
+    </div>
+  </div>
+
+  <!-- ====================================================== -->
+  <!-- VMIN — Sisi terkecil viewport                           -->
+  <!-- ====================================================== -->
+  <div class="demo-section">
+    <p class="section-title">Viewport Minimum</p>
+    <h2 style="color:#00B4D8; font-size:22px; margin-bottom:10px;">vmin — Sisi Terkecil Viewport</h2>
+    <p class="desc">
+      1vmin = 1% dari sisi yang <strong>lebih kecil</strong> antara lebar dan tinggi.<br/>
+      Layar lebar (landscape) → vmin ikuti tinggi. Layar tinggi (portrait) → vmin ikuti lebar.<br/>
+      Coba perbesar/perkecil jendela secara vertikal vs horizontal.
+    </p>
+
+    <span class="code-label">width: 40vmin &nbsp; height: 40vmin</span>
+    <div style="display:flex; gap:20px; flex-wrap:wrap; align-items:flex-start; margin-bottom:12px;">
+      <div class="box-vmin">
+        <div>
+          <strong style="font-size:1.2em; color:#F2C94C;">40vmin × 40vmin</strong><br/>
+          <span style="font-size:12px; color:#8899CC; margin-top:6px; display:block;">
+            Selalu kotak. Muat di portrait dan landscape.
+          </span>
+        </div>
+      </div>
+      <div class="box-vmin" style="width:25vmin; height:25vmin;">
+        <div>
+          <strong style="font-size:1em; color:#F2C94C;">25vmin</strong><br/>
+          <span style="font-size:11px; color:#8899CC;">Avatar/ikon</span>
+        </div>
+      </div>
+    </div>
+
+    <span class="code-label">font-size: 3vmin</span>
+    <p style="font-size: 3vmin; background: #1A1F3A; border-left: 6px solid #00B4D8; padding: 14px; border-radius:4px; color:#CADCFC;">
+      Teks ini font-size: 3vmin — tidak terlalu kecil di portrait, tidak terlalu besar di landscape.
+    </p>
+  </div>
+
+  <!-- ====================================================== -->
+  <!-- VMAX — Sisi terbesar viewport                           -->
+  <!-- ====================================================== -->
+  <div class="demo-section">
+    <p class="section-title">Viewport Maximum</p>
+    <h2 style="color:#9B59B6; font-size:22px; margin-bottom:10px;">vmax — Sisi Terbesar Viewport</h2>
+    <p class="desc">
+      1vmax = 1% dari sisi yang <strong>lebih besar</strong> antara lebar dan tinggi.<br/>
+      Selalu mengacu ke sisi yang dominan. Berguna untuk elemen overlay yang harus menutupi seluruh layar.
+    </p>
+
+    <span class="code-label">font-size: 4vmax</span>
+    <div class="box-vmax">
+      Teks ini font-size: 4vmax<br/>
+      <span style="font-size:0.5em; color:#9B59B6;">Selalu besar — mengikuti sisi terpanjang layar.</span>
+    </div>
+
+    <span class="code-label">font-size: 2vmax vs 2vmin — perbandingan</span>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;">
+      <div style="flex:1; min-width:200px; background:#1A1F3A; border:1px solid #2A3680; border-left:6px solid #9B59B6; border-radius:4px; padding:16px;">
+        <p style="font-size:11px; font-family:monospace; color:#5A6182; margin-bottom:8px;">font-size: 2vmax</p>
+        <p style="font-size: 2vmax; color:#DDB3FF;">Teks vmax — ikut sisi TERBESAR</p>
+      </div>
+      <div style="flex:1; min-width:200px; background:#1A1F3A; border:1px solid #2A3680; border-left:6px solid #00B4D8; border-radius:4px; padding:16px;">
+        <p style="font-size:11px; font-family:monospace; color:#5A6182; margin-bottom:8px;">font-size: 2vmin</p>
+        <p style="font-size: 2vmin; color:#B3DFFF;">Teks vmin — ikut sisi TERKECIL</p>
+      </div>
+    </div>
+    <p style="font-size:13px; color:#5A6182; margin-top:10px; font-style:italic;">
+      ↑ Coba resize jendela. Bedanya paling jelas saat jendela jauh lebih lebar dari tinggi (atau sebaliknya).
+    </p>
+  </div>
+
+  <script>
+    // Live size indicator
+    const ind = document.getElementById('size-indicator');
+    function updateSize() {
+      ind.textContent = window.innerWidth + ' × ' + window.innerHeight + ' px';
+    }
+    updateSize();
+    window.addEventListener('resize', updateSize);
+  </script>
+
+</body>
+</html>
